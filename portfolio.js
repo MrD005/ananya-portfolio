@@ -38,6 +38,37 @@ window.addEventListener('resize', () => {
   if (window.innerWidth > 900) closeMenu();
 });
 
+// Mark the nav link for the section being read. Sections without a link of
+// their own (toolkit, footer) keep the previous section highlighted.
+const sectionLinks = [...document.querySelectorAll('.nav-links a, .mobile-menu a[href^="#"]')];
+const navSections = [...new Set(sectionLinks.map((link) => link.hash))]
+  .map((hash) => document.querySelector(hash))
+  .filter(Boolean);
+let navFrame;
+
+const updateCurrentSection = () => {
+  navFrame = undefined;
+  const readingLine = window.innerHeight * 0.4;
+  const passed = navSections.filter((section) => section.getBoundingClientRect().top <= readingLine);
+  const current = passed.length ? passed[passed.length - 1] : navSections[0];
+
+  sectionLinks.forEach((link) => {
+    if (current && link.hash === `#${current.id}`) {
+      link.setAttribute('aria-current', 'location');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+};
+
+const queueSectionUpdate = () => {
+  if (!navFrame) navFrame = window.requestAnimationFrame(updateCurrentSection);
+};
+
+window.addEventListener('scroll', queueSectionUpdate, { passive: true });
+window.addEventListener('resize', queueSectionUpdate);
+updateCurrentSection();
+
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const packagePreview = document.querySelector('.package-laptop');
 const deferredPackageShots = document.querySelectorAll('.package-shot[data-src]');
