@@ -160,3 +160,19 @@ body{line-height:1.6}
 /* ---- Label legibility: mono labels at 13px, image-overlay badges at 12px ---- */
 html body .eyebrow,html body .more-work>p,html body .mini-projects span,html body .capability-grid article>span,html body .experience-list time,html body .experience-list article>span,html body .footer-bottom,html body .hero-proof li,html body .case-proof dt{font-size:13px}
 html body .confidential-stamp,html body .cover-caption,html body .mini-project .soon-badge{font-size:12px}
+
+/* Mobile app concepts: last group in Selected Projects */
+.app-section{margin-top:96px;scroll-margin-top:110px}
+.app-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.app-card{display:flex;flex-direction:column;padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.app-cover{height:480px;padding:48px 24px 0;display:flex;justify-content:center;gap:24px;overflow:hidden;border-radius:20px;background:#fce5d3}
+.app-cover img{flex:none;width:min(44%,226px);height:auto;align-self:flex-start;border:6px solid #0d0d11;border-radius:36px;background:#0d0d11}
+.app-cover img+img{margin-top:44px}
+.app-copy{padding:26px 12px 14px}
+.app-copy h3{margin:0;font-size:32px;line-height:1.12;letter-spacing:-.04em}
+.app-copy p{margin:12px 0 18px;max-width:46ch;color:var(--muted);font-size:16px;line-height:1.6}
+.app-copy span{color:var(--yellow);font-weight:700}
+.app-card:hover .app-copy span,.app-card:focus-visible .app-copy span{text-decoration:underline;text-underline-offset:4px}
+.app-card:focus-visible{outline-offset:3px;border-radius:var(--radius)}
+@media(max-width:900px){.app-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.app-section{margin-top:64px}.app-cover{height:330px;padding:28px 14px 0;gap:14px}.app-cover img{width:46%;border-width:4px;border-radius:26px}.app-cover img+img{margin-top:28px}.app-copy{padding:22px 6px 8px}.app-copy h3{font-size:28px}}
