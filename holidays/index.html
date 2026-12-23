@@ -27,6 +27,17 @@
     .holidays-case .case-content img { height: auto; max-width: 100%; }
     .holidays-case .concept-card .shot-button, .holidays-case .design-shot .shot-button { display: block; }
     .holidays-case .design-shot + .design-pair, .holidays-case .design-pair + .design-shot { margin-top: clamp(24px, 4vw, 40px); }
+    .proto { margin-top: clamp(56px, 8vw, 96px); scroll-margin-top: 120px; }
+    .proto-frame { position: relative; margin-top: 28px; border-radius: 14px; overflow: hidden; background: #f6f6f6; box-shadow: 0 0 0 1px rgba(23, 23, 29, .12), 0 24px 60px rgba(23, 23, 29, .14); aspect-ratio: 16 / 10; }
+    .proto-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .proto-frame iframe { position: absolute; inset: 0 auto auto 0; width: 1040px; height: 650px; border: 0; transform-origin: 0 0; }
+    .proto-start { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(23, 23, 29, .34); text-decoration: none; }
+    .proto-start span, .proto-open { background: #17171d; color: #fff; font-weight: 700; border-radius: 999px; padding: 16px 28px; text-decoration: none; }
+    .proto-start:hover span, .proto-open:hover { background: #33333d; }
+    .proto-start:focus-visible { outline: 3px solid #384e89; outline-offset: -6px; }
+    .proto-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: 20px; }
+    .proto-foot p { margin: 0; max-width: 62ch; } .proto-open { white-space: nowrap; padding: 12px 22px; }
+    @media (max-width: 600px) { .proto-foot { flex-direction: column; align-items: flex-start; } }
     .holidays-case .project-meta dd { overflow-wrap: anywhere; }
     @media (max-width: 600px) {
       .holidays-case .project-meta { grid-template-columns: 1fr 1fr; gap: 16px 20px; }
@@ -53,20 +64,21 @@
         <a class="breadcrumb" href="../index.html#projects"><span aria-hidden="true">←</span> Selected work</a>
         <p class="kicker">TravClan · B2B travel platform</p>
         <h1>Making complex holiday quotes <span>feel simple.</span></h1>
-        <p class="hero-intro">I moved a manual, offline customization process into one connected workflow for hotels, sightseeing, transfers and itineraries.</p>
+        <p class="hero-intro">I moved a manual, offline customization process into one day-by-day itinerary, where agents can edit every hotel, sightseeing stop and transfer.</p>
+        <p><a class="proto-open" href="#prototype" style="display:inline-block;margin-top:24px;background:#ffd23f;color:#17171d">Try the prototype <span aria-hidden="true">↓</span></a></p>
       </div>
 
       <dl class="project-meta reveal" aria-label="Project details">
         <div><dt>Role</dt><dd>UI/UX designer</dd></div>
         <div><dt>Ownership</dt><dd>Research to UI</dd></div>
         <div><dt>Platform</dt><dd>B2B web app</dd></div>
-        <div><dt>Key decision</dt><dd>Component-first flow</dd></div>
+        <div><dt>Key decision</dt><dd>Itinerary-level editing</dd></div>
       </dl>
-      <aside class="tldr reveal" aria-label="Case study summary"><p class="tldr-label">In 30 seconds</p><dl class="tldr-grid"><div><dt>Problem</dt><dd>Holiday customization happened offline, so every change an agent requested created another wait.</dd></div><div><dt>What I did</dt><dd>Owned research to build-ready UI, compared component-first and day-by-day models with users, and designed the component-first workflow.</dd></div><div><dt>Result</dt><dd>Hotels, sightseeing, transfers and itinerary now live in one quote workspace with price impact visible. Feedback showed the familiar structure reduced perceived complexity.</dd></div></dl></aside>
+      <aside class="tldr reveal" aria-label="Case study summary"><p class="tldr-label">In 30 seconds</p><dl class="tldr-grid"><div><dt>Problem</dt><dd>Holiday customization happened offline, so every change an agent requested created another wait.</dd></div><div><dt>What I did</dt><dd>Owned research to build-ready UI, compared component-first and day-by-day models with users, and combined them in an itinerary where each component can be edited.</dd></div><div><dt>Result</dt><dd>The whole trip lives in one day-by-day itinerary. Hotels, sightseeing and transfers are edited in place, and the price impact stays visible.</dd></div></dl></aside>
 
       <figure class="hero-visual reveal">
         <button class="shot-button" type="button" data-lightbox data-caption="Packages dashboard and instant quote entry" aria-label="Open packages dashboard image">
-          <img src="img/default-2-3.webp" alt="TravClan packages dashboard with recent quotes and an instant quote form" width="1920" height="1080" fetchpriority="high" decoding="async">
+          <img src="img/itinerary-dashboard.webp" alt="TravClan packages dashboard with recent quotes and an instant quote form" width="1920" height="1080" fetchpriority="high" decoding="async">
           <span>View full size <b aria-hidden="true">↗</b></span>
         </button>
         <figcaption>One workspace for discovering packages, starting a quote and returning to work in progress.</figcaption>
@@ -93,7 +105,7 @@
             <p class="large-copy">Travel agents needed to tailor holiday packages around each customer. Without an online customization flow, even small changes moved through slow, manual conversations.</p>
             <div><p>The goal was to bring that work into the product: let agents change the major parts of a trip, understand the impact of their choices and move toward booking with more confidence.</p><p>I owned the design work end to end, gathering feedback throughout the process and translating it into a build-ready interface.</p></div>
           </div>
-          <div class="context-visual reveal"><img src="img/laptop.webp" alt="TravClan holiday package displayed on a laptop mockup" width="1176" height="752" loading="lazy" decoding="async"><p><span>Design question</span> How might we make a multi-part quote flexible without making it feel complicated?</p></div>
+          <div class="context-visual reveal"><img src="img/laptop-itinerary.webp" alt="TravClan day-wise holiday itinerary displayed on a laptop" width="1176" height="752" loading="lazy" decoding="async"><p><span>Design question</span> How might we make a multi-part quote flexible without making it feel complicated?</p></div>
         </section>
 
         <section class="case-section" id="research">
@@ -114,25 +126,25 @@
           <ol class="process-list">
             <li class="reveal"><span>01</span><div><h3>Understand the real workflow</h3><p>Interview agents and internal teams, then map where requests, approvals and hand-offs slowed the quote down.</p></div></li>
             <li class="reveal"><span>02</span><div><h3>Test two mental models</h3><p>Compare component-first customization with editing the itinerary day by day.</p></div></li>
-            <li class="reveal"><span>03</span><div><h3>Refine through feedback</h3><p>Consolidate the strongest interaction patterns into a detailed interface and validate the flow iteratively.</p></div></li>
+            <li class="reveal"><span>03</span><div><h3>Bring the two together</h3><p>Use the day-by-day itinerary as the workspace, and keep each hotel, sightseeing stop and transfer as its own editable component.</p></div></li>
           </ol>
         </section>
 
         <section class="case-section" id="design">
           <div class="section-label reveal"><span>04</span><p>Design</p></div>
-          <div class="section-lead reveal"><p class="eyebrow">A pivotal decision</p><h2>Organize by trip component, not by calendar day.</h2></div>
-          <p class="section-summary reveal">Agents were already accustomed to thinking in hotels, sightseeing, transfers and itineraries. Testing showed that preserving this mental model reduced the complexity of editing a quote.</p>
+          <div class="section-lead reveal"><p class="eyebrow">A pivotal decision</p><h2>Edit at the itinerary level, one component at a time.</h2></div>
+          <p class="section-summary reveal">Agents already think in hotels, sightseeing and transfers, but a customer experiences the trip day by day. The itinerary became the workspace, and each component can be changed right where it sits in the trip.</p>
 
           <div class="concept-grid">
-            <article class="concept-card chosen reveal">
-              <div class="concept-title"><p><span>Direction A</span> Component-first</p><strong>Selected</strong></div>
-              <button class="shot-button" type="button" data-lightbox data-caption="Selected component-first wireframe" aria-label="Open selected component-first wireframe"><img src="img/wireframe-1-1-2.webp" alt="Wireframe organized by hotels, sightseeing, transfers and itinerary" width="1808" height="3116" loading="lazy" decoding="async"><span>View full size <b aria-hidden="true">↗</b></span></button>
-              <p>Agents can edit each package component and then review the generated itinerary. This matched their existing behavior and made changes easier to locate.</p>
-            </article>
             <article class="concept-card reveal">
-              <div class="concept-title"><p><span>Direction B</span> Day-by-day</p></div>
-              <button class="shot-button" type="button" data-lightbox data-caption="Explored day-by-day wireframe" aria-label="Open day-by-day wireframe"><img src="img/wireframe-1-1-1.webp" alt="Wireframe organized around editing each day of an itinerary" width="1808" height="3092" loading="lazy" decoding="async"><span>View full size <b aria-hidden="true">↗</b></span></button>
-              <p>Day-level editing offered precision, but testing showed that its granularity made the overall flow feel more complex.</p>
+              <div class="concept-title"><p><span>Direction A</span> Component-first</p></div>
+              <button class="shot-button" type="button" data-lightbox data-caption="Explored component-first wireframe" aria-label="Open component-first wireframe"><img src="img/wireframe-1-1-2.webp" alt="Wireframe organized by hotels, sightseeing, transfers and itinerary" width="1808" height="3116" loading="lazy" decoding="async"><span>View full size <b aria-hidden="true">↗</b></span></button>
+              <p>Separate lists for hotels, sightseeing and transfers felt familiar and made each part easy to find. The itinerary only came together at the end.</p>
+            </article>
+            <article class="concept-card chosen reveal">
+              <div class="concept-title"><p><span>Direction B</span> Itinerary level</p><strong>Selected</strong></div>
+              <button class="shot-button" type="button" data-lightbox data-caption="Selected itinerary-level wireframe" aria-label="Open selected itinerary-level wireframe"><img src="img/wireframe-1-1-1.webp" alt="Wireframe organized around each day of an itinerary" width="1808" height="3092" loading="lazy" decoding="async"><span>View full size <b aria-hidden="true">↗</b></span></button>
+              <p>The trip is laid out day by day. Testing showed that editing whole days could feel complex, so the final design limits each edit to a single component.</p>
             </article>
           </div>
 
@@ -146,35 +158,41 @@
           </div>
 
           <div class="final-designs">
-            <div class="final-heading reveal"><p class="eyebrow">Final interface</p><h2>A single place to build, compare and refine a holiday quote.</h2><p>The final direction keeps the summary visible while focused overlays help agents change one part of the package at a time.</p></div>
+            <div class="final-heading reveal"><p class="eyebrow">Final interface</p><h2>One itinerary to build, price and refine a holiday quote.</h2><p>The trip stays visible day by day. Side panels change one part at a time, and the price updates with every choice.</p></div>
             <figure class="design-shot reveal">
-              <button class="shot-button" type="button" data-lightbox data-caption="Quote details and package customization" aria-label="Open quote details interface"><img src="img/quotes-page-1.webp" alt="Quote details interface with hotels, sightseeing, transfers and itinerary sections" width="1920" height="2944" loading="lazy" decoding="async"><span>View full size <b aria-hidden="true">↗</b></span></button>
-              <figcaption><span>01</span><div><strong>Keep the whole trip visible</strong><p>A structured quote view connects hotels, activities, transfers, itinerary and pricing.</p></div></figcaption>
+              <button class="shot-button" type="button" data-lightbox data-caption="Day-wise itinerary" aria-label="Open day-wise itinerary screen"><img src="img/itinerary-full.webp" alt="Day-wise itinerary for a six night Thailand trip with stops, hotels, sightseeing, transfers and a cost breakdown" width="1920" height="2340" loading="lazy" decoding="async"><span>View full size <b aria-hidden="true">↗</b></span></button>
+              <figcaption><span>01</span><div><strong>See the trip in the order it happens</strong><p>Each city and day shows its transfer, hotel and sightseeing. Every card can be changed or deleted in place.</p></div></figcaption>
             </figure>
             <div class="design-pair">
               <figure class="design-shot reveal">
-                <button class="shot-button" type="button" data-lightbox data-caption="Change hotel interaction" aria-label="Open change hotel interface"><img src="img/default-2-2.webp" alt="Hotel comparison overlay with a persistent selected-hotel summary" width="1920" height="1080" loading="lazy" decoding="async"><span>View full size <b aria-hidden="true">↗</b></span></button>
-                <figcaption><span>02</span><div><strong>Compare without starting over</strong><p>Filters and a persistent summary support faster hotel decisions.</p></div></figcaption>
-              </figure>
+              <button class="shot-button" type="button" data-lightbox data-caption="Edit hotel" aria-label="Open edit hotel screen"><img src="img/itinerary-hotel-panel.webp" alt="Edit hotel panel with room options beside the itinerary" width="1600" height="1440" loading="lazy" decoding="async"><span>View full size <b aria-hidden="true">↗</b></span></button>
+              <figcaption><span>02</span><div><strong>Compare hotels and rooms together</strong><p>Room options open inside each hotel, with the price difference before anything changes.</p></div></figcaption>
+            </figure>
               <figure class="design-shot reveal">
-                <button class="shot-button" type="button" data-lightbox data-caption="Select room interaction" aria-label="Open select room interface"><img src="img/default-2-1.webp" alt="Room selection overlay with hotel context and updated pricing" width="1920" height="1080" loading="lazy" decoding="async"><span>View full size <b aria-hidden="true">↗</b></span></button>
-                <figcaption><span>03</span><div><strong>Make trade-offs legible</strong><p>Room details, inclusions and price remain visible at the decision point.</p></div></figcaption>
-              </figure>
+              <button class="shot-button" type="button" data-lightbox data-caption="Add sightseeing" aria-label="Open add sightseeing screen"><img src="img/itinerary-sightseeing-panel.webp" alt="Add sightseeing panel for one day of the trip" width="1600" height="1440" loading="lazy" decoding="async"><span>View full size <b aria-hidden="true">↗</b></span></button>
+              <figcaption><span>03</span><div><strong>Add to the right day</strong><p>Agents add sightseeing from the day they are planning, then move it to another day if needed.</p></div></figcaption>
+            </figure>
             </div>
             <figure class="design-shot reveal">
-              <button class="shot-button" type="button" data-lightbox data-caption="Add sightseeing interaction" aria-label="Open add sightseeing interface"><img src="img/default-2.webp" alt="Sightseeing selection overlay with selected activities and total price" width="1920" height="1080" loading="lazy" decoding="async"><span>View full size <b aria-hidden="true">↗</b></span></button>
-              <figcaption><span>04</span><div><strong>Show the impact of every choice</strong><p>The selected list and running total make package changes easier to understand.</p></div></figcaption>
+              <button class="shot-button" type="button" data-lightbox data-caption="Edit route" aria-label="Open edit route screen"><img src="img/itinerary-route.webp" alt="Edit route panel with cities in order, nights in each city and drag handles" width="1920" height="1080" loading="lazy" decoding="async"><span>View full size <b aria-hidden="true">↗</b></span></button>
+              <figcaption><span>04</span><div><strong>Change the route without starting over</strong><p>Agents drag cities into a new order and set the nights in each. The itinerary and price follow.</p></div></figcaption>
             </figure>
+          </div>
+
+          <div class="proto" id="prototype">
+            <div class="final-heading reveal"><p class="eyebrow">Interactive prototype</p><h2>Build a holiday quote yourself.</h2><p>Start from the packages dashboard, then edit the trip day by day. Change a hotel, sightseeing stop, transfer or route, and the price updates with every change.</p></div>
+            <div class="proto-frame" id="proto-frame"><img src="img/prototype-quote.webp" alt="Prototype quote page for a six night Thailand trip with route, hotels and price breakdown" width="1920" height="1200" loading="lazy" decoding="async"><a class="proto-start" href="prototype/index.html" target="_blank" rel="noopener"><span>Try the prototype</span></a></div>
+            <div class="proto-foot"><p>Rebuilt for this portfolio with sample prices and availability. This version of the itinerary flow has not been tested with agents.</p><a class="proto-open" href="prototype/index.html" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">↗</span></a></div>
           </div>
         </section>
 
         <section class="case-section learning-section" id="outcome">
           <div class="section-label reveal"><span>05</span><p>Outcome &amp; learning</p></div>
           <div class="learning-grid">
-            <div class="section-lead reveal"><p class="eyebrow">What the design changed</p><h2>Agents could customize a connected quote in the same mental model they already used.</h2></div>
-            <div class="learning-copy reveal"><p>The selected component-first direction brought hotels, sightseeing, transfers, itinerary and pricing into one coherent workspace instead of a chain of offline requests.</p><p>Feedback on two competing models showed that familiar structure reduced perceived complexity. The work reinforced the value of early testing, progressive detail and visible decision context.</p></div>
+            <div class="section-lead reveal"><p class="eyebrow">What the design changed</p><h2>Agents can shape the whole trip from one itinerary and still edit it in familiar parts.</h2></div>
+            <div class="learning-copy reveal"><p>The itinerary-level direction brings hotels, sightseeing, transfers and pricing into one coherent workspace instead of a chain of offline requests.</p><p>Comparing two models showed why both matter. Components feel familiar, and the day-by-day view shows how the trip fits together. The work reinforced the value of early testing, progressive detail and visible decision context.</p></div>
           </div>
-          <div class="impact-grid reveal"><article><strong>4 trip components</strong><p>Hotels, sightseeing, transfers and itinerary became one connected customization workflow.</p></article><article><strong>2 models compared</strong><p>Component-first and day-by-day directions were evaluated before selecting the clearer structure.</p></article><article><strong>1 quote context</strong><p>Trip choices and price impact remain visible while agents refine the package.</p></article></div>
+          <div class="impact-grid reveal"><article><strong>4 trip components</strong><p>Hotels, sightseeing, transfers and route are all edited inside one itinerary.</p></article><article><strong>2 models compared</strong><p>Component-first and day-by-day directions were compared, then combined.</p></article><article><strong>1 quote context</strong><p>Trip choices and price impact remain visible while agents refine the package.</p></article></div>
           <div class="takeaway-strip reveal"><span>Research before structure</span><span>Familiar models reduce friction</span><span>Show context at decision points</span></div>
         </section>
       </div>
@@ -197,5 +215,19 @@
     <div class="lightbox-stage"><img src="" alt=""></div>
     <p></p>
   </dialog>
+  <script>
+    // Large screens play the prototype in place. Small screens open it in its own tab.
+    (() => {
+      const box = document.getElementById('proto-frame'), start = box.querySelector('.proto-start');
+      const fit = () => { const f = box.querySelector('iframe'); if (f) f.style.transform = `scale(${box.clientWidth / 1040})`; };
+      start.addEventListener('click', e => {
+        if (innerWidth < 900 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        const f = document.createElement('iframe'); f.src = 'prototype/index.html'; f.title = 'Clickable TravClan holidays quote builder';
+        box.replaceChildren(f); fit(); f.focus();
+      });
+      addEventListener('resize', fit);
+    })();
+  </script>
 </body>
 </html>
